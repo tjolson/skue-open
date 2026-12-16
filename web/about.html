@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="und">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ec">
+<meta name="color-scheme" content="only light">
+<title>Skue</title>
+<meta name="description" content="Skue">
+<link rel="icon" type="image/png" sizes="64x64" href="city/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="city/icon-192.png">
+<link rel="apple-touch-icon" href="city/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Skue">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="about" data-bar="plain">
+<header id="bar">
+  <div id="bar-plain" class="bar-row">
+    <a id="brand" href="index.html">Skue <span class="brand-city" data-city></span></a>
+  </div>
+</header>
+<main id="about">
+  <div class="col">
+    <h1 data-text="about"></h1>
+    <div class="about-cols">
+      <div>
+        <div class="about-intro">
+          <p data-text="intro"></p>
+          <p data-text="afterGuess"></p>
+          <p data-text="symbols"></p>
+          <ul class="marks-legend" id="symbols"></ul>
+        </div>
+        <section>
+          <h2 data-text="points"></h2>
+          <p data-text="scoring"></p>
+        </section>
+        <section>
+          <h2 data-text="squares"></h2>
+          <p class="colour-key" id="colour-key"></p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2 data-text="photos"></h2>
+          <p data-text="credits"></p>
+        </section>
+        <section>
+          <h2 data-text="privacy"></h2>
+          <p data-text="storage"></p>
+        </section>
+        <section>
+          <h2 data-text="contact"></h2>
+          <p><span data-text="author"></span>
+             <a href="https://github.com/tjolson/skue-open/issues" data-text="feedback"></a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+<footer id="foot">
+  <p class="foot-links"><a href="index.html" data-text="home"></a></p>
+  <dl class="colophon">
+    <div><dt data-text="sources"></dt><dd>
+      <p data-text="collection"></p>
+      <p id="map-credit"></p>
+    </dd></div>
+    <div><dt data-text="type"></dt><dd><p data-text="fonts"></p></dd></div>
+  </dl>
+</footer>
+</main>
+<script src="city/city.js"></script>
+<script src="city/language.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

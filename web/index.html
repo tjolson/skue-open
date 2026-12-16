@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="und">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ec">
+<meta name="color-scheme" content="only light">
+<title>Skue</title>
+<meta name="description" content="Skue">
+<link rel="icon" type="image/png" sizes="64x64" href="city/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="city/icon-192.png">
+<link rel="apple-touch-icon" href="city/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Skue">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="boot">
+<noscript><p id="nojs">Skue requires JavaScript.</p></noscript>
+
+<header id="bar" class="inked">
+  <div id="bar-round" class="bar-row">
+    <button id="round-home" class="quiet" type="button" data-text="home"></button>
+    <span id="decade"></span>
+    <ol id="bar-squares"></ol>
+  </div>
+  <div id="bar-back" class="bar-row">
+    <button id="back" class="quiet" type="button"></button>
+    <span id="back-pos"></span>
+    <span id="back-nav">
+      <button id="revisit-prev" class="quiet" type="button" data-label="previousPhoto" aria-keyshortcuts="ArrowLeft">‹</button>
+      <button id="revisit-next" class="quiet" type="button" data-label="next" aria-keyshortcuts="ArrowRight">›</button>
+    </span>
+    <span id="back-edition"><span id="back-nr">1</span></span>
+  </div>
+</header>
+
+<main id="start" class="screen scroll">
+  <header id="masthead">
+    <div class="masthead-in">
+      <h1 id="start-title">Skue</h1>
+      <span id="edition-number">1</span>
+      <p class="label dateline"><span data-city></span></p>
+    </div>
+  </header>
+  <div class="col start-col">
+    <div id="home-fresh" class="home-block">
+      <h2 class="label" data-text="edition"></h2>
+      <p id="start-lede" data-text="question"></p>
+      <div id="start-frame">
+        <img id="home-photo" alt="" data-alt="alt" draggable="false" hidden>
+        <div class="pair" id="start-pair">
+          <button id="start-btn" class="primary" type="button"><span data-text="start"></span> <span aria-hidden="true">→</span></button>
+          <button id="instructions" class="secondary" type="button" data-text="instructions"></button>
+        </div>
+      </div>
+    </div>
+    <section id="home-finished" hidden>
+      <h2 class="label" data-text="edition"></h2>
+      <div class="score-cover" id="score-cover">
+        <div id="home-cover-photo" class="cover-photo"></div>
+        <div class="score-cover-foot">
+          <p id="home-total" class="hero"></p>
+          <ol id="home-squares" class="squares" data-label="rounds"></ol>
+          <button id="home-result" class="quiet" type="button"><span data-text="showResult"></span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="pair">
+        <button id="home-share" class="secondary" type="button" data-text="share"></button>
+        <button id="home-copy" class="secondary" type="button" data-text="copy"></button>
+      </div>
+      <p id="home-note" class="note" role="status"></p>
+    </section>
+  </div>
+  <div class="foot-slot"></div>
+</main>
+
+<div id="round-panes">
+<main id="photo-mode" class="screen">
+  <div id="viewport" tabindex="0" role="group"
+       data-label="photo">
+    <div id="photo-frame" aria-hidden="true"></div>
+    <div id="photo-sheet">
+      <img id="photo" alt="" data-alt="alt" draggable="false">
+      <button id="photo-switch" type="button" data-label="fullSize" aria-keyshortcuts="Space" hidden></button>
+    </div>
+    <div id="photo-status" role="status">
+      <p id="photo-status-text"></p>
+      <button id="photo-retry" type="button" hidden data-text="retry"></button>
+    </div>
+    <div id="location-mark" role="img" hidden></div>
+    <button id="print-toggle" type="button" data-label="smaller">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path class="grow" d="M4 9V4h5m7 7v5h-5M4 4l5 5m7 7-5-5"/>
+        <path class="shrink" d="M9 4v5H4m7 7v-5h5M4 4l5 5m7 7-5-5"/>
+      </svg>
+    </button>
+  </div>
+  <div class="actions">
+    <button id="to-map" class="secondary" type="button" aria-keyshortcuts="Space"><span data-text="showMap"></span> <span aria-hidden="true">→</span></button>
+    <button id="inspect-back" class="secondary" type="button" hidden><span aria-hidden="true">←</span> <span data-text="back"></span></button>
+  </div>
+</main>
+
+<main id="map-mode" class="screen">
+  <div id="map-wrap">
+    <div id="map" role="application" data-label="map" aria-describedby="map-hint"></div>
+    <button id="thumb" type="button" data-label="showPhoto" aria-keyshortcuts="Space"><img id="thumb-img" alt="" draggable="false"></button>
+  </div>
+  <div class="actions">
+    <div class="map-instruction"><p id="map-hint" class="hint" role="status"></p></div>
+    <div class="pair">
+      <button id="map-retry" class="secondary" type="button" hidden data-text="retry"></button>
+      <button id="confirm" class="primary accent" type="button" disabled data-text="confirm"></button>
+    </div>
+  </div>
+</main>
+</div>
+
+<main id="reveal" class="screen">
+  <div class="scroll" id="reveal-scroll">
+    <div id="reveal-body">
+      <div id="reveal-findings">
+        <div id="reveal-frame">
+          <div id="reveal-map" class="result-map beat"></div>
+        </div>
+        <p id="reveal-legend" class="legend beat"></p>
+        <div class="col">
+          <div id="result">
+            <div class="beat" id="cell-distance" role="group"><p id="reveal-distance" class="figure"></p></div>
+            <div class="beat" id="cell-score">
+              <p class="label" data-text="points"></p>
+              <p class="figure"><span id="reveal-score"></span><span id="reveal-max" class="unit"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div id="reveal-archive" class="archive beat"></div>
+      </div>
+    </div>
+    <div class="foot-slot"></div>
+  </div>
+  <div class="actions" id="reveal-actions">
+    <button id="next" class="primary forward" type="button"><span id="next-label"></span> <span aria-hidden="true">→</span></button>
+  </div>
+</main>
+
+<main id="summary" class="screen scroll">
+  <div class="banded-page">
+    <div class="summary-band">
+      <div class="col">
+        <p id="summary-total" class="hero"></p>
+      </div>
+    </div>
+    <div class="col summary-body">
+      <div>
+        <ol id="summary-rows" class="rows result" data-label="rounds"></ol>
+      </div>
+      <div class="summary-actions">
+        <div id="summary-where" class="map-frame" hidden><div id="summary-map"></div></div>
+        <button id="next-game" class="primary forward" type="button"><span data-text="replay"></span> <span aria-hidden="true">→</span></button>
+        <div class="pair" id="summary-buttons">
+          <button id="summary-share" class="secondary" type="button" data-text="share"></button>
+          <button id="summary-copy" class="secondary" type="button" data-text="copy"></button>
+        </div>
+        <p id="summary-note" class="note" role="status"></p>
+      </div>
+    </div>
+    <div class="foot-slot"></div>
+  </div>
+</main>
+
+<main id="revisit" class="screen scroll">
+  <div class="col">
+    <div id="revisit-archive" class="archive"></div>
+    <div id="revisit-where">
+      <p class="revisit-score"><span id="revisit-band" role="img" hidden></span><span id="revisit-result"></span></p>
+      <div class="map-frame"><div id="revisit-map"></div></div>
+      <p id="revisit-legend" class="legend"></p>
+    </div>
+  </div>
+  <div class="foot-slot"></div>
+</main>
+
+<footer id="foot">
+  <p class="foot-links"><a href="about.html" data-text="about"></a></p>
+  <dl class="colophon">
+    <div><dt data-text="sources"></dt><dd>
+      <p data-text="collection"></p>
+      <p id="map-credit"></p>
+    </dd></div>
+    <div><dt data-text="type"></dt><dd><p data-text="fonts"></p></dd></div>
+  </dl>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="gold-tone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="gamma" exponent="1.15"/><feFuncG type="gamma" exponent="1.15"/><feFuncB type="gamma" exponent="1.15"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.231 0.941"/><feFuncG type="table" tableValues="0.165 0.863"/><feFuncB type="table" tableValues="0.063 0.651"/></feComponentTransfer>
+  </filter>
+</svg>
+<script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="city/city.js"></script>
+<script src="city/language.js"></script>
+<script src="ui.js"></script>
+<script src="city/boundary.js"></script>
+<script src="city/photos.js"></script>
+<script src="radius.js"></script>
+<script src="scoring.js"></script>
+<script src="photo-viewer.js"></script>
+<script src="maps.js"></script>
+<script src="results.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

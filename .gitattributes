@@ -1,0 +1,2 @@
+# Preserve upstream line endings and whitespace for the SHA-256 checks.
+web/vendor/** -text -whitespace linguist-vendored

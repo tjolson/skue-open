@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- The place the photo shows: a field of view from the viewer (ink), the answer (green) at what it looks at. The three marks share one fan (location-*.svg). -->
+  <path d="M5 19L21.7 16.0A17 17 0 0 0 8.0 2.3Z" fill="none" stroke="#22333b" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="5" cy="19" r="2.4" fill="#22333b"/>
+  <circle cx="12.9" cy="11.1" r="4" fill="#2f665e"/>
+</svg>

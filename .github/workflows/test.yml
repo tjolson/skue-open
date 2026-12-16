@@ -1,0 +1,26 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Test density, assets and pre-guess clues
+        run: python3 -m unittest discover -s tests
+      - name: Test target radii, scoring and city data
+        run: node --test tests/*.test.js
+      - name: Install Chromium
+        run: |
+          npm install --ignore-scripts --no-save --no-package-lock playwright@1.60.0
+          npx playwright install --with-deps chromium
+      - name: Play both test cases
+        run: timeout 120 node tests/browser.js
